@@ -1,0 +1,4 @@
+IBM Plex fonts — SIL Open Font License 1.1
+https://github.com/IBM/plex/blob/master/LICENSE.txt
+
+Self-hosted latin subsets, downloaded at build time from Google Fonts.
