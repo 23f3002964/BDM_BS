@@ -242,9 +242,13 @@ footer.end{margin:44px 0 0;padding:22px 0 60px;border-top:1px solid var(--line);
 .frow .fh a{font:600 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;
   color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:3px;padding:3px 6px}
 .frow .fh a:hover{color:var(--ink);border-color:var(--acc)}
-.frow .mathblk{display:block;font:500 15.5px/1.9 var(--mono);color:var(--ink);
+.frow math{display:block;font-size:17px;line-height:2;color:var(--ink);
   background:var(--panel-2);border-left:2px solid var(--acc);border-radius:3px;
-  padding:10px 14px;margin:0 0 10px;overflow-x:auto;white-space:pre-wrap}
+  padding:11px 14px;margin:0;overflow-x:auto;overflow-y:hidden}
+.frow math + math{margin-top:9px}
+.frow .mathraw{display:block;font:500 14.5px/1.9 var(--mono);color:var(--warn);
+  background:var(--panel-2);border-left:2px solid var(--warn);border-radius:3px;
+  padding:10px 14px;margin:0 0 9px;overflow-x:auto}
 .frow p{margin:0;font-size:14.2px;color:var(--ink-2);line-height:1.65}
 .nrow{display:grid;grid-template-columns:1fr 130px;gap:12px;padding:12px 0;
   border-bottom:1px solid var(--line-2);align-items:baseline}
