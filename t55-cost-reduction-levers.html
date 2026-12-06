@@ -256,14 +256,24 @@ footer.end{margin:44px 0 0;padding:22px 0 60px;border-top:1px solid var(--line);
 .fwork summary{cursor:pointer;padding:9px 12px;font:600 11.5px/1.3 var(--mono);
   letter-spacing:.05em;color:var(--acc);list-style:none}
 .fwork summary::-webkit-details-marker{display:none}
-.fwork summary::before{content:"B8  ";color:var(--muted)}
-.fwork[open] summary::before{content:"BE  "}
+.fwork summary::before{content:"\25B8  ";color:var(--muted)}
+.fwork[open] summary::before{content:"\25BE  "}
 .fwork .given{margin:0;padding:0 14px 6px 30px;font-size:13.3px;color:var(--ink-2);line-height:1.7}
-.fwork .steps{margin:2px 0 0;padding:0 14px 0 34px;list-style:decimal}
-.fwork .steps li{padding:7px 0;border-top:1px solid var(--line-2);font-size:13.4px;color:var(--ink-2)}
+/* ol.steps theme me 26px grid hai; worked block me uska math 26px column me
+   phans jaata tha aur expression cut ho jaata tha (CR = , 6,00 …). Yahan li
+   block hai, counter absolute hai, math ko poori width milti hai. */
+.fwork .steps{margin:2px 0 0;padding:0 14px;list-style:none;display:block;counter-reset:ws}
+.fwork .steps li{display:block;position:relative;counter-increment:ws;
+  padding:8px 0 8px 34px;border-top:1px solid var(--line-2);
+  font-size:13.4px;color:var(--ink-2)}
+.fwork .steps li:before{content:counter(ws,decimal-leading-zero);position:absolute;
+  left:0;top:9px;width:26px;height:26px;font:700 11px/26px var(--mono);
+  color:var(--acc);text-align:center;border:1px solid var(--line);border-radius:3px;
+  background:var(--panel)}
 .fwork .steps .sl{display:block;font:600 10px/1.4 var(--mono);letter-spacing:.07em;
   text-transform:uppercase;color:var(--muted);margin-bottom:3px}
-.fwork .steps math{display:block;font-size:14.6px;line-height:1.9;padding:0;background:none;border:0}
+.fwork .steps math{display:block;width:auto;max-width:100%;overflow-x:auto;overflow-y:visible;
+  font-size:14.6px;line-height:1.9;padding:0;background:none;border:0}
 .fwork .steps .mathraw{display:block;font:500 12.6px/1.7 var(--mono);padding:0;background:none;
   border:0;color:var(--warn)}
 .fwork .ans{margin:0;padding:10px 14px;border-top:1px solid var(--line-2);
